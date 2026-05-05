@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibecoding</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 48px;
+    }
+
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #475569;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 160px);
+      gap: 20px;
+    }
+
+    @media (max-width: 580px) {
+      .grid { grid-template-columns: repeat(2, 140px); }
+    }
+
+    .shortcut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+      position: relative;
+    }
+
+    .shortcut:hover .icon { transform: scale(1.08); box-shadow: 0 12px 32px var(--shadow); }
+    .shortcut:hover .label { color: #f1f5f9; }
+
+    .icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 22px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,.4);
+    }
+
+    .label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #94a3b8;
+      text-align: center;
+      line-height: 1.4;
+      transition: color .15s;
+    }
+
+    /* 배포 상태 뱃지 */
+    .badge {
+      position: absolute;
+      top: -6px; right: 16px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .badge.live   { background: #064e3b; color: #6ee7b7; }
+    .badge.render { background: #1e3a5f; color: #93c5fd; }
+    .badge.pages  { background: #3b1f5c; color: #c4b5fd; }
+  </style>
+</head>
+<body>
+
+  <h1>Vibecoding</h1>
+
+  <div class="grid">
+
+    <a class="shortcut" href="https://lead-collector-production-0fda.up.railway.app"
+      style="--bg:linear-gradient(135deg,#1e3a5f,#2d4f8a);--shadow:rgba(79,110,247,.4)">
+      <span class="badge live">Railway</span>
+      <div class="icon">🎯</div>
+      <div class="label">Lead Collector</div>
+    </a>
+
+    <a class="shortcut" href="https://deallist.co.kr"
+      style="--bg:linear-gradient(135deg,#064e3b,#0d7a5c);--shadow:rgba(16,185,129,.4)">
+      <span class="badge live">LIVE</span>
+      <div class="icon">📊</div>
+      <div class="label">딜리스트</div>
+    </a>
+
+    <a class="shortcut" href="https://matthew7157.github.io/smart-note-app/"
+      style="--bg:linear-gradient(135deg,#3b1f5c,#5e3a8a);--shadow:rgba(168,85,247,.4)">
+      <span class="badge pages">Pages</span>
+      <div class="icon">📝</div>
+      <div class="label">SmartNoteApp</div>
+    </a>
+
+    <a class="shortcut" href="https://rehab-info.vercel.app"
+      style="--bg:linear-gradient(135deg,#451a03,#7a3a0a);--shadow:rgba(245,158,11,.4)">
+      <span class="badge live">Vercel</span>
+      <div class="icon">⚖️</div>
+      <div class="label">기업회생정보</div>
+    </a>
+
+    <a class="shortcut" href="https://economy-briefing-seven.vercel.app"
+      style="--bg:linear-gradient(135deg,#0e3344,#0e5070);--shadow:rgba(6,182,212,.4)">
+      <span class="badge live">Vercel</span>
+      <div class="icon">🏦</div>
+      <div class="label">경제·금융·부동산</div>
+    </a>
+
+    <a class="shortcut" href="https://global-news-zeta.vercel.app"
+      style="--bg:linear-gradient(135deg,#3f0808,#6e1515);--shadow:rgba(239,68,68,.4)">
+      <span class="badge live">Vercel</span>
+      <div class="icon">🌍</div>
+      <div class="label">글로벌뉴스크롤링</div>
+    </a>
+
+  </div>
+
+</body>
+</html>
